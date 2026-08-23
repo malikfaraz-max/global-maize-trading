@@ -315,14 +315,63 @@ footer a{color:#c7bd9d}
 
 <a class="wa-float" href="https://wa.me/923450306973" target="_blank" aria-label="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.7.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 <button class="chatbtn" id="chatToggle" aria-label="Open chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5z"/></svg></button>
-<div class="chat" id="chat"><div class="chathead"><b>Chad &middot; Global Maize Trading</b><small>ONLINE ASSISTANT</small></div><div class="msgs" id="msgs"></div><div class="quick"><button data-q="What do you sell?">What do you sell?</button><button data-q="What quantities do you offer?">Quantities</button><button data-q="I want a quote">Request a quote</button></div><div class="chatinput"><input id="chatInput" placeholder="Type your message..."><button id="send">Send</button></div></div>
+<div class="chat" id="chat"><div class="chathead"><b>Chad · Global Maize Trading</b><small>FAQ & QUOTE ASSISTANT</small></div><div class="msgs" id="msgs"></div><div class="quick"><button data-q="What do you sell?">What do you sell?</button><button data-q="Where is your maize from?">Origin</button><button data-q="Which countries do you serve?">Markets</button><button data-q="I want a quote">Request a quote</button></div><div class="chatinput"><input id="chatInput" placeholder="Ask a question..."><button id="send">Send</button></div></div>
 
 <script>
 const msgs=document.getElementById("msgs");
 function add(t,w="bot"){let d=document.createElement("div");d.className="msg "+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function reply(t){let s=t.toLowerCase();if(s.includes("hello")||s.includes("hi")||s.includes("salam"))return"Hello sir! My name is Chad. I'm here to assist you. We sell Pakistan-grown, best-quality, top-notch yellow maize for international buyers. How can I help you today?";if(s.includes("quantity")||s.includes("ton"))return"We handle commercial orders from 500 to 5,000 tons. Tell me your required quantity and destination and I can direct you to our quote form.";if(s.includes("quote")||s.includes("price")||s.includes("buy")||s.includes("order"))return"Absolutely, sir. Please use the Request a Quote form and provide your quantity and destination so our team can prepare the quotation.";if(s.includes("quality")||s.includes("maize")||s.includes("corn")||s.includes("product"))return"Sir, we sell Pakistan-grown, top-quality, top-notch yellow maize for commercial buyers. Our standard order range is 500 to 5,000 tons.";if(s.includes("country")||s.includes("ship")||s.includes("delivery")||s.includes("europe")||s.includes("uk")||s.includes("usa")||s.includes("australia")||s.includes("zealand"))return"We welcome international buyers, especially from Europe, the UK, USA, Australia and New Zealand. Please send your destination and required tonnage through the quote form.";return"Thank you, sir. I can help with our yellow maize, quantities, international destinations and quotation requests. What would you like to know?"}
-function send(t){if(!t.trim())return;add(t,"user");setTimeout(()=>add(reply(t)),300)}
-document.getElementById("chatToggle").onclick=()=>{let c=document.getElementById("chat");c.classList.toggle("open");if(!msgs.children.length)add("Hello sir! My name is Chad. I'm here to assist you. We sell Pakistan-grown, best-quality, top-notch yellow maize for international buyers. How can I help you today?")};
+
+// Chad is intentionally a STATIC FAQ assistant. It does not use an open-ended AI model
+// and must never invent prices, availability, freight, payment terms, certifications,
+// delivery promises, or other commercial information.
+const FAQS=[
+ {keys:["what do you sell","what products","product","products","maize","corn"],answer:"Global Maize Trading supplies Pakistan-grown premium yellow maize for international buyers."},
+ {keys:["where is your maize from","origin","where is maize from","source"],answer:"Our maize is Pakistan-grown. Global Maize Trading operates from Multan, Pakistan."},
+ {keys:["who can buy","who are your customers","buyers","international buyers"],answer:"We work with international buyers. If you are interested in purchasing maize, Chad can help you submit a quotation request."},
+ {keys:["which countries","what countries","where do you ship","markets","destinations","europe","uk","usa","australia","new zealand"],answer:"Our website presents Europe, the UK, USA, Australia and New Zealand among our international markets, and we welcome inquiries from buyers worldwide. Destination-specific availability and commercial terms are handled through a quotation request."},
+ {keys:["how do i request a quote","how can i get a quote","request a quote","quotation","quote"],answer:"You can use the Request a Quote form on the website, or tell me you want a quote and I can collect the basic details for you."},
+ {keys:["what information","what details","quote details","need for quote"],answer:"For a quotation request, we normally need your name or company, email, phone, quantity in tons, destination country, delivery port or city, product, preferred delivery date, and any requirements you want the trading team to review."},
+ {keys:["quality","quality requirements","specification","specifications"],answer:"The website describes our product as premium, Pakistan-grown yellow maize. If you have specific quality or specification requirements, include them in your quotation request so the trading team can review them."},
+ {keys:["packaging","package","packaging options"],answer:"Packaging requirements can be included in your quotation request. Chad will not promise a packaging option unless it has been specifically approved and added to the FAQ information."},
+ {keys:["contact","contact you","whatsapp","speak to someone","human","team"],answer:"You can contact the Global Maize Trading team through the contact details on the website or WhatsApp. Chad can also help you submit a quotation request."},
+ {keys:["what is chad","who are you","are you human","is this ai"],answer:"I'm Chad, the website's FAQ and quotation assistant for Global Maize Trading. I provide approved general information and can help collect details for a quotation request. I don't make commercial decisions."}
+];
+const COMMERCIAL=["price","pricing","cost","rate","rates","shipping cost","freight","payment terms","credit","discount","availability","in stock","stock","profit","margin","deal","contract","incoterm","cif","fob","delivery date","exact delivery","guarantee","certification","certificate"];
+let quoteState=null;
+function normalize(t){return t.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
+function isCommercial(t){let n=normalize(t);return COMMERCIAL.some(k=>n.includes(k))}
+function findFaq(t){let n=normalize(t);return FAQS.find(f=>f.keys.some(k=>n.includes(k)))}
+function startQuote(){quoteState={step:0,data:{}};add("Sure. I can collect the basic details and send them to our quotation system. I will not provide pricing or commercial terms here. What is your name or company name?")}
+async function submitChatQuote(){
+ const d=quoteState.data;
+ try{
+  const r=await fetch("https://global-maize-trading-backend-production.up.railway.app/api/quotes",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone,quantity_tons:Number(d.quantity_tons),destination_country:d.destination_country,delivery_port_city:d.delivery_port_city,product:d.product,delivery_date:d.delivery_date,requirements:d.requirements||"Submitted through Chad FAQ assistant."})});
+  const j=await r.json().catch(()=>({})); if(!r.ok)throw new Error(j.error||"Quote submission failed");
+  quoteState=null; add("Your quotation request has been submitted successfully. Our trading team will review it and contact you. I have not provided any pricing or commercial commitment.");
+ }catch(e){add("I couldn't submit the request right now. Please use the Request a Quote form on the website or contact us on WhatsApp.");console.error(e)}
+}
+async function handleQuote(t){
+ let d=quoteState.data;
+ if(quoteState.step===0){d.name=t.trim();quoteState.step=1;return add("Thanks. What email address should the trading team use?")}
+ if(quoteState.step===1){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.trim()))return add("Please enter a valid email address.");d.email=t.trim();quoteState.step=2;return add("What phone or WhatsApp number can the team use?")}
+ if(quoteState.step===2){d.phone=t.trim();quoteState.step=3;return add("What quantity do you need, in metric tons?")}
+ if(quoteState.step===3){let q=Number(t.replace(/[^0-9.]/g,""));if(!Number.isFinite(q)||q<500||q>5000)return add("Please enter a quantity between 500 and 5,000 metric tons for the current quotation form.");d.quantity_tons=q;quoteState.step=4;return add("What destination country should we quote for?")}
+ if(quoteState.step===4){d.destination_country=t.trim();quoteState.step=5;return add("What delivery port or city should we use?")}
+ if(quoteState.step===5){d.delivery_port_city=t.trim();quoteState.step=6;return add("What product should we quote? For example: yellow maize.")}
+ if(quoteState.step===6){d.product=t.trim();quoteState.step=7;return add("What delivery date do you prefer? You can type a date or 'not decided'.")}
+ if(quoteState.step===7){d.delivery_date=t.trim();quoteState.step=8;return add("Any quality, packaging, intended-use, or other requirements? Type 'none' if you have none.")}
+ if(quoteState.step===8){d.requirements=t.trim()==="none"?"":t.trim();await submitChatQuote();}
+}
+function reply(t){
+ if(quoteState)return handleQuote(t);
+ if(isCommercial(t))return add("I can't provide pricing, freight rates, payment terms, availability, delivery commitments, or other commercial information through this chat. I can help you submit a quotation request to the trading team.");
+ if(/^(hi|hello|hey|salam)\b/i.test(t.trim()))return add("Hello. I'm Chad, the Global Maize Trading FAQ and quotation assistant. I can answer general questions about our company and product, or help you submit a quotation request.");
+ if(/quote|quotation|buy|purchase|order|need.*tons|tons.*need/i.test(t))return startQuote();
+ const f=findFaq(t);if(f)return add(f.answer);
+ return add("I can answer approved general FAQs about Global Maize Trading, our Pakistan-grown yellow maize, international markets, and the quotation process. I don't provide commercial terms. You can also say 'I want a quote' and I'll collect your request.");
+}
+function send(t){if(!t.trim())return;add(t,"user");setTimeout(()=>reply(t),200)}
+document.getElementById("chatToggle").onclick=()=>{let c=document.getElementById("chat");c.classList.toggle("open");if(!msgs.children.length)add("Hello. I'm Chad, the Global Maize Trading FAQ and quotation assistant. Ask me a general question or say 'I want a quote'.")};
 document.getElementById("send").onclick=()=>{let i=document.getElementById("chatInput");send(i.value);i.value=""};
 document.getElementById("chatInput").onkeydown=e=>{if(e.key==="Enter")document.getElementById("send").click()};
 document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>send(b.dataset.q));
